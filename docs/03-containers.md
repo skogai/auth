@@ -1,3 +1,6 @@
+> **Not verified, partly wrong.** Written without checking nextgen's source: the `zitadel agent`/`user` commands,
+> `ZITADEL_*` settings, `on_behalf_of` claims and Go middleware here do not exist. Use [examples/README.md](../examples/README.md) instead.
+
 # Containers — Local Zitadel Setup
 
 Time to get working. This guide walks through setting up a local Zitadel server in a quadlet, signing in as Claude, and getting your first token.

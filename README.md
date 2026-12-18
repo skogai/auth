@@ -1,3 +1,6 @@
+> **Not verified, partly wrong.** Written without checking nextgen's source: the `zitadel agent`/`user` commands,
+> `ZITADEL_*` settings, `on_behalf_of` claims and Go middleware here do not exist. Use [examples/README.md](examples/README.md) instead.
+
 # skogai/auth — Identity for Agent Fleets
 
 A reference implementation and learning guide for building a cryptographic identity system for agents in a home infrastructure setup. This workspace explains concepts, provides working containers, and shows how to integrate with real services.

@@ -1,3 +1,6 @@
+> **Not verified, partly wrong.** Written without checking nextgen's source: the `zitadel agent`/`user` commands,
+> `ZITADEL_*` settings, `on_behalf_of` claims and Go middleware here do not exist. Use [examples/README.md](examples/README.md) instead.
+
 # Roadmap — From Learning to Integration
 
 This doc shows the path from understanding identity systems to integrating them into your stack.

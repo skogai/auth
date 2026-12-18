@@ -1,0 +1,4 @@
+FROM scratch
+COPY hello policy.json /
+USER 65532:65532
+ENTRYPOINT ["/hello"]

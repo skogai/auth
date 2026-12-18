@@ -1,0 +1,5 @@
+FROM scratch
+COPY gateway /gateway
+COPY policy.json /policy.json
+USER 65532:65532
+ENTRYPOINT ["/gateway"]

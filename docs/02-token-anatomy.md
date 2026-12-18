@@ -1,3 +1,6 @@
+> **Not verified, partly wrong.** Written without checking nextgen's source: the `zitadel agent`/`user` commands,
+> `ZITADEL_*` settings, `on_behalf_of` claims and Go middleware here do not exist. Use [examples/README.md](../examples/README.md) instead.
+
 # Token Anatomy — Inside a Real JWT
 
 This doc shows what an actual token looks like, what each field means, and how to inspect one locally.
