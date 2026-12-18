@@ -122,7 +122,7 @@ def revoke(name, token_id):
 
 def up():
     pw = passwords()
-    for part in ("gateway", "demo", "hello"):
+    for part in ("gateway", "demo", "hello", "console"):
         subprocess.run(["go", "build", "-o", part, "."], cwd=HERE / part, check=True,
                        env={**os.environ, "CGO_ENABLED": "0"})
         podman("build", "-q", "-t", f"localhost/{NAME}-{part}", str(HERE / part))
@@ -163,7 +163,10 @@ def up():
            "--network", TUNNEL, "--cap-drop", "all", "--read-only", "-p", "127.0.0.1:9083:8080",
            "-e", f"ZITADEL_URL=http://{NAME}-zitadel:8080", "-e", f"ZITADEL_PUBLIC={PUBLIC}",
            f"localhost/{NAME}-hello")
-    print(f"hello https://hello-lab.skogai.se  Zitadel {PUBLIC}/ui/console/  demo https://agents-lab.skogai.se")
+    podman("run", "-d", "--replace", "--name", f"{NAME}-console", "--network", NAME,
+           "--network", TUNNEL, "--cap-drop", "all", "--read-only", "-p", "127.0.0.1:9084:8080",
+           "-e", f"ZITADEL_URL=http://{NAME}-zitadel:8080", f"localhost/{NAME}-console")
+    print(f"hello https://hello-lab.skogai.se  Zitadel {PUBLIC}  demo https://agents-lab.skogai.se")
 
 
 def act(action, token=None):
@@ -222,7 +225,7 @@ def audit():
 
 
 def down():
-    podman("rm", "-f", "--ignore", f"{NAME}-hello", f"{NAME}-demo", f"{NAME}-gateway", f"{NAME}-zitadel")
+    podman("rm", "-f", "--ignore", f"{NAME}-console", f"{NAME}-hello", f"{NAME}-demo", f"{NAME}-gateway", f"{NAME}-zitadel")
 
 
 def reset():
