@@ -1,3 +1,6 @@
+> **Not verified, partly wrong.** Written without checking nextgen's source: the `zitadel agent`/`user` commands,
+> `ZITADEL_*` settings, `on_behalf_of` claims and Go middleware here do not exist. Use [examples/README.md](../examples/README.md) instead.
+
 # Identity for Agent Fleets — Interactive Guide
 
 > You own the experience. The system guards the state.

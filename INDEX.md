@@ -1,3 +1,6 @@
+> **Not verified, partly wrong.** Written without checking nextgen's source: the `zitadel agent`/`user` commands,
+> `ZITADEL_*` settings, `on_behalf_of` claims and Go middleware here do not exist. Use [examples/README.md](examples/README.md) instead.
+
 # Index — What You Have
 
 ## The Workspace: `/home/skogix/.local/src/auth`

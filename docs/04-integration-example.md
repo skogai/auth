@@ -1,3 +1,6 @@
+> **Not verified, partly wrong.** Written without checking nextgen's source: the `zitadel agent`/`user` commands,
+> `ZITADEL_*` settings, `on_behalf_of` claims and Go middleware here do not exist. Use [examples/README.md](../examples/README.md) instead.
+
 # Integration Example — Wire a Service to Trust Tokens
 
 This is the big integration: a real service (LiteLLM, Termix, MCPHub, etc.) validates Zitadel tokens before answering requests.

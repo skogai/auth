@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hello</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.5 system-ui,sans-serif;max-width:42rem;margin:2rem auto;padding:0 1rem}
+section{border:1px solid #8886;border-radius:8px;padding:.25rem 1rem 1rem;margin:1rem 0}
+h1{overflow-wrap:anywhere}h2{font-size:1.1rem}
+label{display:block;margin:.5rem 0}input{display:block;width:100%;box-sizing:border-box;padding:.5rem;font:inherit}
+button{font:inherit;padding:.5rem 1rem;border-radius:8px;border:1px solid #8888;cursor:pointer;margin-top:.5rem}
+ul{list-style:none;padding:0}.notice{border-left:4px solid #c33;padding:.5rem .8rem;background:#8881}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:.3rem .6rem .3rem 0;white-space:nowrap}
+</style></head><body>
+<h1>{{if .Greeting}}{{.Greeting}}{{else if .User}}Hello, {{.User}}{{else}}Hello, stranger{{end}}</h1>
+{{if .Notice}}<p class="notice" role="alert">{{.Notice}}</p>{{end}}
+<section><h2>Who are you?</h2><ul>
+<li>Cloudflare let in: <strong>{{or .Edge "nobody (not reached through Cloudflare)"}}</strong></li>
+<li>Zitadel says you are: <strong>{{or .User "not signed in"}}</strong>{{if .Via}} ({{.Via}}){{end}}</li>
+</ul>
+{{if .User}}<form method="post" action="/sign-out"><button>Sign out</button></form>
+{{else}}<form method="post" action="/sign-in">
+<label>Email <input name="email" type="email" autocomplete="username" value="skogix@agents.localhost" required></label>
+<label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+<button>Sign in with Zitadel</button></form>{{end}}
+</section>
+{{if .User}}
+<section><h2>What may you do here?</h2><ul>
+{{range .Rights}}<li>{{if index $.Can .Name}}✅{{else}}⛔{{end}} {{.Label}} <code>{{.Name}}</code></li>{{end}}
+</ul></section>
+<section><h2>Try it: change the greeting</h2>
+<form method="post" action="/greeting"><label>New greeting <input name="greeting" maxlength="100" required></label><button>Save</button></form>
+</section>
+{{end}}
+{{if .Visits}}<section><h2>Who has been here?</h2><div class="scroll"><table>
+<tr><th>Time (UTC)</th><th>Who</th><th>How</th><th>What</th><th>Result</th></tr>
+{{range .Visits}}<tr><td>{{.Time.Format "15:04:05"}}</td><td>{{.Who}}</td><td>{{.Via}}</td><td>{{.Action}}</td><td>{{.Result}}</td></tr>{{end}}
+</table></div></section>{{end}}
+</body></html>

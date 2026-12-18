@@ -1,0 +1,5 @@
+{
+  "user_skogix": ["greeting.read", "greeting.write", "visits.read"],
+  "user_claude": ["greeting.read"],
+  "user_dot": []
+}

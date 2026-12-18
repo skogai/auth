@@ -1,3 +1,6 @@
+> **Not verified, partly wrong.** Written without checking nextgen's source: the `zitadel agent`/`user` commands,
+> `ZITADEL_*` settings, `on_behalf_of` claims and Go middleware here do not exist. Use [examples/README.md](examples/README.md) instead.
+
 # The Complete Tour — What We've Built
 
 You now have a **complete learning workspace for identity systems in your infrastructure**. Here's what's here and how to use it.

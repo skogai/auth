@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent identity playground</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem}
+fieldset{border:1px solid #8886;border-radius:8px;margin:1rem 0;padding:.75rem 1rem}
+label{display:block;padding:.3rem 0}input[type=password]{width:100%;box-sizing:border-box;padding:.5rem;font:inherit}
+button{font:inherit;padding:.6rem 1.2rem;border-radius:8px;border:1px solid #8888;cursor:pointer}
+ol{list-style:none;padding:0}li{border-left:4px solid #c33;padding:.4rem .8rem;margin:.6rem 0;background:#8881}
+li.ok{border-color:#2a8}small{display:block;opacity:.75;overflow-wrap:anywhere}
+</style></head><body>
+<h1>Agent identity playground</h1>
+<p>Pick who is calling and what they want. The gateway asks Zitadel whose token it is, then checks what that agent may do.</p>
+<form id="f">
+<fieldset><legend>Who is calling?</legend>
+<label><input type="radio" name="who" value="claude" checked> claude</label>
+<label><input type="radio" name="who" value="dot"> dot, a known agent with no rights</label>
+<label><input type="radio" name="who" value="forged"> dot pretending to be claude</label>
+<label><input type="radio" name="who" value="none"> nobody, no token</label>
+<label><input type="radio" name="who" value="pasted"> a token I paste</label>
+<input type="password" name="token" aria-label="Pasted token" placeholder="zpat_..." autocomplete="off">
+</fieldset>
+<fieldset><legend>What do they want?</legend>
+<label><input type="radio" name="action" value="models.list" checked> list models</label>
+<label><input type="radio" name="action" value="models.delete"> delete models</label>
+</fieldset>
+<button>Send the request</button>
+</form>
+<ol id="log" aria-live="polite"></ol>
+<p><a href="https://zitadel-lab.skogai.se/ui/console/">Open the Zitadel console</a></p>
+<script>
+const why={allowed:"Allowed",denied:"Known agent, but not allowed to do this",no_token:"Refused: no token",
+token_rejected:"Refused: Zitadel does not recognise this token",identity_unavailable:"Refused: Zitadel is not answering"};
+f.onsubmit=async e=>{e.preventDefault();
+ const d=new FormData(f),li=document.createElement("li"),small=document.createElement("small");
+ try{const r=await fetch("/try",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(d))});
+  const t=await r.text();let j={};try{j=JSON.parse(t)}catch{}
+  li.className=r.ok?"ok":"";li.textContent=why[j.result]||t;
+  small.textContent=`HTTP ${r.status} · ${d.get("action")} · Zitadel says: ${j.actor||"unknown caller"}${j.token_id?" · "+j.token_id:""}`;
+ }catch{li.textContent="Request failed. Reload the page to sign in again."}
+ li.append(small);document.getElementById("log").prepend(li)};
+</script></body></html>
