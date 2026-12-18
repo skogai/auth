@@ -1,0 +1,3 @@
+[submodule "nextgen"]
+	path = nextgen
+	url = https://github.com/zitadel/nextgen.git
