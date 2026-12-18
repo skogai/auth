@@ -4,10 +4,10 @@ Runs nextgen Zitadel and a small gateway that only trusts agents Zitadel can nam
 
 - https://hello-lab.skogai.se: hello world with a Zitadel sign-in; rights in `hello/policy.json`, checks in `hello/test.py`
 - https://agents-lab.skogai.se: call the gateway as each agent
-- https://zitadel-lab.skogai.se/ui/console/: the Zitadel console (the bare address is a 404)
+- https://zitadel-lab.skogai.se: the Zitadel console; `console/` sends the bare address there
 
 All three go through tunnel `skognet-cloudflare`, behind the Access policy `skogai`.
-On the machine itself: Zitadel `127.0.0.1:9080`, gateway `:9081`, demo page `:9082`, hello `:9083`.
+On the machine itself: Zitadel `127.0.0.1:9080`, gateway `:9081`, demo page `:9082`, hello `:9083`, console front `:9084`.
 Checked against nextgen `24e1b4036`.
 
 ```sh
